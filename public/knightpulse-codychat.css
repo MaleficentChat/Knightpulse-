@@ -1,0 +1,110 @@
+/* KnightPulse Cody-style chat workspace — progressive visual layer.
+   Keeps the existing Socket.IO, room, message, moderation and profile logic intact. */
+:root{
+  --kp-chat-bg:#081323;
+  --kp-chat-panel:#0d1b2e;
+  --kp-chat-panel-2:#10223a;
+  --kp-chat-line:rgba(149,181,220,.14);
+  --kp-chat-muted:#8fa4bf;
+  --kp-chat-text:#eaf2ff;
+  --kp-chat-accent:#58a6ff;
+  --kp-chat-accent-2:#8b7cff;
+}
+#chatWrap{gap:14px;align-items:stretch;min-width:0}
+#chatWrap .chat-card{
+  min-width:0;overflow:hidden;border:1px solid var(--kp-chat-line);
+  border-radius:20px;background:linear-gradient(160deg,rgba(16,34,58,.98),rgba(7,19,35,.98));
+  box-shadow:0 18px 55px rgba(0,0,0,.24);isolation:isolate
+}
+#chatWrap .chat-head{
+  min-height:72px;padding:14px 18px;border-bottom:1px solid var(--kp-chat-line);
+  background:linear-gradient(110deg,rgba(31,62,98,.42),rgba(15,31,53,.2));
+  backdrop-filter:blur(18px)
+}
+#chatWrap .chat-title-wrap{gap:12px;min-width:0}
+#chatWrap #roomName{display:block;color:var(--kp-chat-text);font-size:16px;font-weight:800;letter-spacing:.01em}
+#chatWrap #roomDesc{display:block;margin-top:3px;color:var(--kp-chat-muted);font-size:11px}
+#chatWrap .chat-head-actions{gap:7px}
+#chatWrap .chat-head-actions .icon-btn,
+#chatWrap .chat-title-wrap .icon-btn{
+  width:36px;height:36px;border:1px solid var(--kp-chat-line);border-radius:12px;
+  background:rgba(123,163,211,.08);color:#d8e8ff;transition:background .18s,border-color .18s,transform .18s
+}
+#chatWrap .chat-head-actions .icon-btn:hover,
+#chatWrap .chat-title-wrap .icon-btn:hover{background:rgba(88,166,255,.18);border-color:rgba(88,166,255,.4);transform:translateY(-1px)}
+#chatWrap .room-quick-nav{padding:8px 14px;border-bottom:1px solid var(--kp-chat-line);background:rgba(4,13,25,.35)}
+#chatWrap .messages{
+  min-height:240px;padding:18px clamp(12px,2vw,24px);gap:12px;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(64,122,190,.09),transparent 42%),
+    linear-gradient(180deg,rgba(5,15,28,.18),rgba(5,15,28,.42))
+}
+#chatWrap .msg{gap:10px;margin:8px 0;align-items:flex-start}
+#chatWrap .message-avatar-button{flex:0 0 36px;width:36px;height:36px;border-radius:13px;overflow:hidden;border:1px solid rgba(148,190,239,.22);box-shadow:0 5px 16px rgba(0,0,0,.2)}
+#chatWrap .msg-body{
+  min-width:0;max-width:min(88%,760px);padding:10px 13px 11px;
+  border:1px solid rgba(143,177,218,.13);border-radius:5px 16px 16px 16px;
+  background:linear-gradient(145deg,rgba(24,44,69,.88),rgba(15,31,51,.92));
+  box-shadow:0 7px 22px rgba(0,0,0,.12)
+}
+#chatWrap .msg.own-message .msg-body{
+  border-color:rgba(88,166,255,.25);border-radius:16px 5px 16px 16px;
+  background:linear-gradient(145deg,rgba(28,67,108,.88),rgba(18,43,72,.94))
+}
+#chatWrap .msg-top{gap:8px;margin-bottom:5px}
+#chatWrap .message-author{color:#dceaff;font-weight:800}
+#chatWrap .msg-time-side{color:#8299b5;font-size:10px}
+#chatWrap .msg-text{color:#e7effb;line-height:1.55;overflow-wrap:anywhere}
+#chatWrap .quoted{border-left:3px solid var(--kp-chat-accent);border-radius:7px;background:rgba(88,166,255,.08);padding:7px 10px}
+#chatWrap .composer{
+  position:relative;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--kp-chat-line);background:rgba(7,18,32,.96)
+}
+#chatWrap #message{
+  min-width:0;min-height:44px;padding:11px 15px;border:1px solid rgba(139,174,216,.2);
+  border-radius:14px;background:rgba(17,36,59,.92);color:var(--kp-chat-text);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)
+}
+#chatWrap #message:focus{outline:0;border-color:rgba(88,166,255,.65);box-shadow:0 0 0 3px rgba(88,166,255,.12)}
+#chatWrap .composer .send{
+  min-width:76px;min-height:44px;border:0;border-radius:13px;
+  background:linear-gradient(135deg,#3289e8,#655fe2);color:white;font-weight:800;
+  box-shadow:0 7px 20px rgba(54,119,224,.24)
+}
+#chatWrap .chat-tools-toggle{width:42px;height:42px;border-radius:13px;border:1px solid var(--kp-chat-line);background:rgba(123,163,211,.1);color:#d9eaff}
+#chatWrap .chat-tools-drawer{border:1px solid var(--kp-chat-line);border-radius:16px;background:#10223a;box-shadow:0 18px 45px rgba(0,0,0,.3)}
+#chatWrap .online-panel{
+  min-width:220px;max-width:290px;overflow:hidden;border:1px solid var(--kp-chat-line);
+  border-radius:20px;background:linear-gradient(180deg,rgba(14,29,48,.98),rgba(8,20,35,.98));
+  box-shadow:0 18px 50px rgba(0,0,0,.2)
+}
+#chatWrap .online-panel .panel-head{padding:14px 15px;border-bottom:1px solid var(--kp-chat-line)}
+#chatWrap .online-panel .panel-head b{color:var(--kp-chat-text);font-size:13px}
+#chatWrap .online-tabs{display:flex;gap:5px;padding:10px;border-bottom:1px solid var(--kp-chat-line);overflow-x:auto}
+#chatWrap .online-tabs button{flex:0 0 34px;width:34px;height:34px;border-radius:10px;border:1px solid transparent;background:rgba(126,161,204,.07);color:#9db4d1}
+#chatWrap .online-tabs button.active{border-color:rgba(88,166,255,.36);background:rgba(88,166,255,.16);color:#d9ebff}
+#chatWrap .online-user{margin:5px 8px;padding:9px;border:1px solid transparent;border-radius:13px;transition:background .16s,border-color .16s}
+#chatWrap .online-user:hover{background:rgba(88,166,255,.09);border-color:var(--kp-chat-line)}
+#chatWrap .online-user-copy b{color:#e5efff;font-size:12px}
+#chatWrap .online-user-copy small{color:#91a7c2}
+#chatWrap .online-user .status{box-shadow:0 0 0 3px rgba(46,204,128,.1)}
+#chatWrap .announcement{margin:10px 14px 0;border:1px solid rgba(88,166,255,.2);border-radius:12px;background:rgba(88,166,255,.08)}
+@media(max-width:900px){
+  #chatWrap{gap:0}
+  #chatWrap .chat-card{border-radius:16px}
+  #chatWrap .online-panel{border-radius:16px}
+}
+@media(max-width:600px){
+  #chatWrap .chat-head{min-height:62px;padding:10px 11px}
+  #chatWrap .chat-head-actions{gap:4px}
+  #chatWrap .chat-head-actions .icon-btn{width:32px;height:32px}
+  #chatWrap .messages{padding:12px 9px}
+  #chatWrap .msg-body{max-width:calc(100vw - 100px);padding:9px 11px}
+  #chatWrap .message-avatar-button{width:32px;height:32px;flex-basis:32px;border-radius:11px}
+  #chatWrap .composer{gap:6px;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
+  #chatWrap .composer .send{min-width:58px;padding-inline:10px}
+  #chatWrap #message{padding-inline:11px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #chatWrap *{scroll-behavior:auto!important;transition:none!important}
+}
