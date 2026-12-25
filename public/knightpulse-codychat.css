@@ -119,3 +119,31 @@
 #chatWrap .online-tabs button.active{border-color:rgba(229,189,99,.42);background:rgba(229,189,99,.13);color:#f7dc98}
 #chatWrap .quoted{border-left-color:#e5bd63;background:rgba(229,189,99,.08)}
 #chatWrap #message:focus{border-color:rgba(229,189,99,.62);box-shadow:0 0 0 3px rgba(229,189,99,.1)}
+
+/* Keep private conversations visually related to the public room workspace. */
+.dm-message-list{
+  background:radial-gradient(ellipse at 12% 0%,rgba(229,189,99,.055),transparent 48%),rgba(5,15,28,.34)!important;
+  scrollbar-color:rgba(229,189,99,.35) transparent
+}
+.dm-message-list .msg .msg-body{
+  border:1px solid rgba(190,211,235,.14)!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.13)!important
+}
+.dm-message-list .msg.mine .msg-body{
+  background:linear-gradient(145deg,rgba(42,68,94,.96),rgba(20,44,69,.98))!important;
+  border-color:rgba(229,189,99,.25)!important
+}
+.dm-message-list .msg.theirs .msg-body{
+  background:linear-gradient(145deg,rgba(23,43,68,.96),rgba(12,28,48,.98))!important
+}
+.dm-conversation-tools{
+  border-bottom:1px solid rgba(190,211,235,.12);
+  color:#aebfd3
+}
+.dm-conversation-tools span:first-child{color:#e5bd63}
+.dm-message-list .msg-time{color:#839ab4}
+.dm-message-list .msg-text{color:#eaf2ff}
+@media(max-width:600px){
+  .dm-message-list{padding:10px!important}
+  .dm-message-list .msg .msg-body{max-width:calc(100vw - 92px)!important}
+}
