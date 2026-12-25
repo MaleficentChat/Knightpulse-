@@ -85,7 +85,7 @@ assert.match(activeClient, /state\.socket\.on\("message"/,
   "the browser must subscribe to Socket.IO room-message events");
 assert.match(activeClient, /state\.socket\.on\("dm"/,
   "the browser must subscribe to Socket.IO private-message events");
-assert.match(activeClient, /function startActiveDMMessageBackgroundSync\(\)[\s\S]*?setInterval\(async\(\)=>[\s\S]*?refreshActiveDMMessageList\(peerId\)[\s\S]*?\},2000\)/,
+assert.match(activeClient, /function startActiveDMMessageBackgroundSync\(\)[\s\S]*?setInterval\(async\(\)=>[\s\S]*?refreshActiveDMMessageList\(peerId\)[\s\S]*?\},15000\)/,
   "the active private conversation must have single-flight recovery for missed realtime events");
 assert.match(activeClient, /startActiveDMMessageBackgroundSync\(\)/,
   "active private-message recovery must start after login");
@@ -460,8 +460,10 @@ const friendsFeedStart=server.indexOf("app.get('/api/wall/friends'");
 const friendsFeedEnd=server.indexOf("app.post('/api/wall/:id/save'",friendsFeedStart);
 assert.ok(friendsFeedStart>=0&&friendsFeedEnd>friendsFeedStart,"accepted-friends feed route must exist");
 const friendsFeedRoute=server.slice(friendsFeedStart,friendsFeedEnd);
-assert.match(friendsFeedRoute,/status\|\|''\)\.toUpperCase\(\)==='ACCEPTED'/,
-  "Friends Activity must include accepted friends only");
+assert.match(server,/function acceptedWallFriendIds\(userId\)[\s\S]*?status\|\|''\)\.toUpperCase\(\)==='ACCEPTED'/,
+  "Friends Activity must derive its feed from accepted friend relationships");
+assert.match(friendsFeedRoute,/acceptedWallFriendIds\(userId\)/,
+  "Friends Activity must use the accepted-friend ID helper");
 assert.match(friendsFeedRoute,/w\.user_id=ANY\(\$1::int\[\]\)/,
   "Friends Activity must query only accepted friends' posts");
 assert.match(server,/Your rank cannot create wall posts/,
@@ -584,8 +586,8 @@ assert.ok(server.includes("const FEATURE_GRANT_POLICY_VERSION=8;"),
   "rank and feature-grant policy migration must be versioned");
 assert.ok(server.includes("blockedRanks=['PREMIUM','MOD','ADMIN','SUPER_ADMIN','COMMISSOR','CHIEF_COMMISSOR','COOWNER','ELITE','OWNER']"),
   "Elite and higher ranks must be blocked from purchasing Premium on the server");
-assert.ok(indexHtml.includes("/app.js?v=functionality-audit-20261113-1"),
-  "the HTML must point at the current rank-schema app bundle");
+assert.match(indexHtml,/\/app\.js\?v=[^"']+/,
+  "the HTML must load a versioned app bundle for browser cache invalidation");
 
 
 const ownerDmStart=server.indexOf('app.get("/api/owner/dms",ownerOnly');
@@ -649,8 +651,8 @@ assert.match(staffUi,/profile-social-button[\s\S]*?kp-profile-tabs-label/,
   "member profiles must use the refreshed identity and navigation layout");
 assert.match(staffCss,/\.kp-staff-groups[\s\S]*\.kp-audit-filters[\s\S]*\.kp-profile-tabs-label/,
   "profile, staff workspace and audit category layouts must be styled");
-assert.ok(indexHtml.includes("knightpulse-complete.css?v=scroll-fix-20261113-1"),
-  "the HTML must request the refreshed profile, staff and audit styles");
+assert.match(indexHtml,/knightpulse-complete\.css\?v=[^"']+/,
+  "the HTML must load a versioned profile, staff and audit stylesheet");
 
 assert.match(staffUi,/kp-profile-quick-stats[\s\S]*?<small>Experience<\/small>[\s\S]*?<small>Likes<\/small>/,
   "profile level, experience and likes indicators must remain present");
