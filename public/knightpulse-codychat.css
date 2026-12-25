@@ -147,3 +147,15 @@
   .dm-message-list{padding:10px!important}
   .dm-message-list .msg .msg-body{max-width:calc(100vw - 92px)!important}
 }
+
+/* Keyboard and touch accessibility for the refreshed chat controls. */
+#chatWrap :is(button,a,input,textarea,[tabindex]):focus-visible,
+.dm-message-list :is(button,a,input,textarea,[tabindex]):focus-visible{
+  outline:2px solid #e5bd63;
+  outline-offset:3px;
+}
+#chatWrap .chat-tools-toggle,
+#chatWrap .chat-head-actions .icon-btn,
+#chatWrap .online-tabs button{
+  touch-action:manipulation;
+}
